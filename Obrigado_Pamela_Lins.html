@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Recebi sua mensagem | Pamela Lins — Social Media</title>
+<meta name="robots" content="noindex, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink: #E8196A; --pink-light: #F7608C; --mint: #A8E6CF; --lilac: #D4B8F0;
+    --dark: #1A1025; --white: #FAFAFA; --text-muted: #8A7A9B;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{
+    min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; position:relative; overflow:hidden;
+    background:var(--dark); color:var(--white); font-family:'DM Sans', sans-serif; font-weight:300;
+    padding:40px;
+  }
+  .cover-bg{ position:absolute; inset:0; z-index:0;
+    background:
+      radial-gradient(ellipse 70% 60% at 20% 20%, rgba(168,230,207,0.16) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(212,184,240,0.16) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 50% 50%, rgba(232,25,106,0.10) 0%, transparent 70%),
+      var(--dark);
+  }
+  .content{ position:relative; z-index:1; max-width:520px; }
+  .mark{ font-family:'Playfair Display'; font-size:20px; margin-bottom:60px; }
+  .check{
+    width:64px; height:64px; border-radius:50%; border:1px solid var(--mint); margin:0 auto 32px;
+    display:flex; align-items:center; justify-content:center; color:var(--mint); font-size:26px;
+  }
+  h1{ font-family:'Playfair Display'; font-weight:900; font-size:clamp(30px,5vw,44px); line-height:1.1; margin-bottom:22px;
+    background:linear-gradient(135deg, #FAFAFA 0%, var(--lilac) 50%, var(--pink) 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  }
+  p{ font-size:16px; line-height:1.75; color:#CFC3DC; margin-bottom:36px; }
+  .actions{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .btn-primary{ background:var(--pink); color:#fff; padding:15px 28px; border-radius:100px; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; }
+  .btn-ghost{ border:1px solid rgba(250,250,250,0.25); color:var(--white); padding:14px 26px; border-radius:100px; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; }
+  a{ text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="cover-bg"></div>
+<div class="content">
+  <div class="mark">Pamela Lins ✦</div>
+  <div class="check">✓</div>
+  <h1 id="titulo">Recebi seus dados.</h1>
+  <p id="descricao">Falta só confirmar pelo WhatsApp — clique no botão abaixo (ou aguarde, você será redirecionado automaticamente). Costumo responder em até 1 dia útil.</p>
+  <div class="actions">
+    <a class="btn-primary" id="wa-continue" href="https://wa.me/5543984060674" target="_top">Continuar no WhatsApp</a>
+    <a class="btn-ghost" href="index.html">Voltar ao site</a>
+  </div>
+</div>
+
+<!-- ======================================================
+     GOOGLE ADS: cole aqui a tag de conversão (Site-wide ou
+     Event snippet) fornecida pelo Google Ads. Esta página
+     carrega apenas após o envio do formulário de contato,
+     então é o local certo para medir a conversão de lead.
+     ====================================================== -->
+
+<script>
+  // Recupera a mensagem preenchida no formulário (ver index.html) e monta o link do WhatsApp.
+  const WHATSAPP_NUMBER = "5543984060674";
+  let msg = null;
+  try{ msg = sessionStorage.getItem('pl_wa_msg'); }catch(err){}
+
+  const link = document.getElementById('wa-continue');
+
+  if(msg){
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    link.href = url;
+    try{ sessionStorage.removeItem('pl_wa_msg'); }catch(err){}
+    // Redireciona automaticamente após um instante — dá tempo da tag de conversão (se instalada) disparar.
+    // É uma navegação única e direta, o que funciona de forma confiável no Safari/iOS.
+    setTimeout(() => { window.location.href = url; }, 1400);
+  } else {
+    // Alguém chegou aqui direto (sem passar pelo formulário) — mensagem genérica, sem redirecionamento automático.
+    document.getElementById('titulo').textContent = 'Vamos conversar?';
+    document.getElementById('descricao').textContent = 'Clique no botão abaixo para me chamar direto no WhatsApp.';
+    link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Oi Pamela! Vim pelo seu site e quero conversar.')}`;
+  }
+</script>
+
+</body>
+</html>
