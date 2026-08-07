@@ -500,8 +500,8 @@
         <input type="text" id="marca" placeholder="Nome da sua marca">
       </div>
       <div class="field">
-        <label for="whatsapp">WhatsApp</label>
-        <input type="tel" id="whatsapp" required placeholder="(00) 00000-0000">
+        <label for="social">Sua principal rede social</label>
+        <input type="text" id="social" required placeholder="@seuperfil">
       </div>
       <div class="field">
         <label for="interesse">O que você precisa</label>
@@ -548,14 +548,14 @@
     e.preventDefault();
     const nome = document.getElementById('nome').value.trim();
     const marca = document.getElementById('marca').value.trim();
-    const whatsapp = document.getElementById('whatsapp').value.trim();
+    const social = document.getElementById('social').value.trim();
     const interesse = document.getElementById('interesse').value;
     const msg = document.getElementById('msg').value.trim();
 
     let texto = `Oi Pamela! Meu nome é ${nome}`;
     if(marca) texto += `, da marca ${marca}`;
     texto += `. Tenho interesse em: ${interesse}.`;
-    texto += ` Meu WhatsApp para contato: ${whatsapp}.`;
+    texto += ` Minha rede social: ${social}.`;
     if(msg) texto += ` Mais detalhes: ${msg}`;
 
     // Guarda a mensagem pra página de obrigado montar o link do WhatsApp lá.
